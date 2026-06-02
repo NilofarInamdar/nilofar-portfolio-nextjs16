@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* ── Theme tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* dark (default) */
+  --bg:           #030712;
+  --bg2:          #060f1e;
+  --bg3:          #0a1628;
+  --card:         rgba(6,14,28,0.88);
+  --card-solid:   #06101e;
+  --border:       rgba(255,255,255,0.07);
+  --border-faint: rgba(255,255,255,0.04);
+  --text:         #e2e8f0;
+  --text-sec:     #94a3b8;
+  --text-muted:   #64748b;
+  --text-dim:     #475569;
+  --text-dimmer:  #334155;
+  --text-faint:   #1e3a5f;
+  --input-bg:     rgba(5,12,24,0.9);
+  --input-border: rgba(255,255,255,0.08);
+  --nav-bg:       rgba(3,7,18,0.95);
+  --scrollbar:    linear-gradient(180deg,#38bdf8,#818cf8);
+  --grid-line:    rgba(56,189,248,0.03);
+}
+
+html.light {
+  --bg:           #f2f6fb;
+  --bg2:          #e8eef6;
+  --bg3:          #dee6f1;
+  --card:         rgba(255,255,255,0.92);
+  --card-solid:   #ffffff;
+  --border:       rgba(15,23,42,0.09);
+  --border-faint: rgba(15,23,42,0.05);
+  --text:         #0f172a;
+  --text-sec:     #334155;
+  --text-muted:   #64748b;
+  --text-dim:     #64748b;
+  --text-dimmer:  #94a3b8;
+  --text-faint:   #cbd5e1;
+  --input-bg:     rgba(248,250,252,0.95);
+  --input-border: rgba(15,23,42,0.12);
+  --nav-bg:       rgba(242,246,251,0.97);
+  --scrollbar:    linear-gradient(180deg,#0ea5e9,#6366f1);
+  --grid-line:    rgba(56,189,248,0.07);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* Hide native cursor on non-touch devices */
+@media (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 4px;
+}
+
+/* ── Utility classes ──────────────────────────────────────────────────────── */
+.glass {
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.glass-hover:hover { border-color: rgba(56,189,248,0.25) !important; }
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-20px); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes gradient-x {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 20px rgba(56,189,248,0.3); }
+  50%      { box-shadow: 0 0 40px rgba(56,189,248,0.6); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-float       { animation: float 6s ease-in-out infinite; }
+.animate-spin-slow   { animation: spin-slow 12s linear infinite; }
+.animate-shimmer {
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.animate-glow-pulse  { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-slide-up    { animation: slide-up 0.6s ease-out forwards; }
+.animate-fade-in     { animation: fade-in 0.8s ease-out forwards; }
+.animate-marquee {
+  display: inline-flex;
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+
+/* ── Gradient text ────────────────────────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8, #818cf8, #34d399, #fb923c);
+  background-size: 300% 300%;
+  animation: gradient-x 6s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Grid background ──────────────────────────────────────────────────────── */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── Glow helpers ─────────────────────────────────────────────────────────── */
+.glow-blue   { box-shadow: 0 0 30px rgba(56,189,248,0.15); }
+.glow-green  { box-shadow: 0 0 30px rgba(52,211,153,0.15); }
+.glow-purple { box-shadow: 0 0 30px rgba(129,140,248,0.15); }
+
+/* ── Card base ────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.35s ease;
+}
+.card:hover {
+  border-color: rgba(56,189,248,0.3);
+  transform: translateY(-4px);
+}
+
+/* ── Button helpers ───────────────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  box-shadow: 0 8px 30px rgba(56,189,248,0.4);
+  transition: all 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(56,189,248,0.5);
+}
+
+/* ── Light-mode specific tweaks ───────────────────────────────────────────── */
+html.light .grid-bg { opacity: 0.5; }
+html.light ::placeholder { color: #94a3b8; }
+
+/* White text is invisible on light backgrounds — remap to themed text color */
+html.light .text-white {
+  color: var(--text) !important;
+}
+/* Also handle span/h elements with text-white inside cards */
+html.light h1, html.light h2, html.light h3, html.light h4, html.light h5 {
+  color: var(--text);
+}
